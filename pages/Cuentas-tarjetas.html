@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuentas y tarjetas | BCA</title>
+  <meta name="description" content="Consulta tus cuentas, tarjetas, inversiones y metas de ahorro en BCA.">
+
+  <!-- Orden obligatorio: variables > global > header > footer > CSS propio -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components/header.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/cuentas-tarjetas.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===== NAVBAR (plantilla común, no modificar) ===== -->
+  <header class="site-header">
+    <div class="contenedor site-header__fila">
+      <a class="logo" href="../index.html" aria-label="BCA, ir al inicio">
+        <span class="logo__marca" aria-hidden="true">B</span>
+        <span class="logo__texto">BCA</span>
+      </a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-check" aria-label="Abrir o cerrar el menú">
+      <label for="menu-toggle" class="menu-boton"><span></span></label>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav__lista">
+          <li><a class="nav__enlace" href="cuentas-tarjetas.html" aria-current="page">Cuentas y tarjetas</a></li>
+          <li><a class="nav__enlace" href="inversiones-ahorros.html">Inversiones</a></li>
+          <li><a class="nav__enlace" href="prestamos.html">Préstamos</a></li>
+          <li><a class="nav__enlace" href="beneficios-puntos.html">Beneficios</a></li>
+          <li><a class="nav__enlace" href="sucursales.html">Sucursales</a></li>
+          <li><a class="nav__enlace" href="nosotros.html">Nosotros</a></li>
+          <li><a class="nav__enlace" href="contacto.html">Contacto</a></li>
+        </ul>
+        <a class="btn btn-acento nav__cta" href="login.html">Banca en línea</a>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== FIN NAVBAR ===== -->
+
+  <main id="contenido">
+
+    <!-- ===== ENCABEZADO + RESUMEN ===== -->
+    <section class="finanzas-hero">
+      <div class="contenedor">
+        <p class="finanzas-eyebrow">Banca personal</p>
+        <h1>Mis finanzas</h1>
+        <p class="finanzas-hero__texto">Consulta tus cuentas, tarjetas, inversiones y metas de ahorro.</p>
+
+        <ul class="finanzas-resumen">
+          <li class="finanzas-resumen__item">
+            <span class="finanzas-resumen__label">Cuenta principal</span>
+            <span class="finanzas-resumen__valor">₡850.000</span>
+          </li>
+          <li class="finanzas-resumen__item">
+            <span class="finanzas-resumen__label">Ahorro acumulado</span>
+            <span class="finanzas-resumen__valor">₡320.000</span>
+          </li>
+          <li class="finanzas-resumen__item">
+            <span class="finanzas-resumen__label">Inversiones</span>
+            <span class="finanzas-resumen__valor">₡500.000</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CUENTAS Y TARJETAS / INVERSIONES Y AHORROS ===== -->
+    <section class="finanzas-section" id="cuentas-tarjetas">
+      <div class="contenedor">
+        <div class="finanzas-grid">
+
+          <!-- CUENTAS Y TARJETAS -->
+          <article class="finanzas-card">
+            <div class="finanzas-card-header">
+              <span class="finanzas-icon" aria-hidden="true">💳</span>
+              <div>
+                <h2>Cuentas y tarjetas</h2>
+                <p>Administra tus productos bancarios.</p>
+              </div>
+            </div>
+
+            <ul class="finanzas-list">
+              <li class="finanzas-item">
+                <span class="finanzas-label">Cuenta principal</span>
+                <span class="finanzas-value">₡850.000</span>
+              </li>
+              <li class="finanzas-item">
+                <span class="finanzas-label">Tarjeta de débito</span>
+                <span class="finanzas-value">•••• 4821</span>
+              </li>
+              <li class="finanzas-item">
+                <span class="finanzas-label">Tarjeta de crédito</span>
+                <span class="finanzas-value">•••• 7390</span>
+              </li>
+              <li class="finanzas-item">
+                <span class="finanzas-label">Estado</span>
+                <span class="finanzas-status">Activas</span>
+              </li>
+            </ul>
+
+            <div class="finanzas-actions">
+              <a href="#" class="finanzas-button">Ver mis cuentas</a>
+              <a href="#" class="finanzas-button finanzas-button--secundario">Administrar tarjetas</a>
+            </div>
+          </article>
+
+          <!-- INVERSIONES Y AHORROS -->
+          <article class="finanzas-card" id="inversiones-ahorros">
+            <div class="finanzas-card-header">
+              <span class="finanzas-icon" aria-hidden="true">📈</span>
+              <div>
+                <h2>Inversiones y ahorros</h2>
+                <p>Revisa tu crecimiento y tus objetivos.</p>
+              </div>
+            </div>
+
+            <ul class="finanzas-list">
+              <li class="finanzas-item">
+                <span class="finanzas-label">Ahorro acumulado</span>
+                <span class="finanzas-value">₡320.000</span>
+              </li>
+              <li class="finanzas-item">
+                <span class="finanzas-label">Inversiones</span>
+                <span class="finanzas-value">₡500.000</span>
+              </li>
+              <li class="finanzas-item">
+                <span class="finanzas-label">Meta de ahorro</span>
+                <span class="finanzas-value">₡600.000</span>
+              </li>
+            </ul>
+
+            <div class="finanzas-meta">
+              <div class="finanzas-meta__fila">
+                <span class="finanzas-label">Progreso de la meta</span>
+                <span class="finanzas-status">53 %</span>
+              </div>
+              <div class="finanzas-progress" role="progressbar" aria-label="Progreso de la meta de ahorro" aria-valuenow="53" aria-valuemin="0" aria-valuemax="100">
+                <div class="finanzas-progress-bar" style="width: 53%;"></div>
+              </div>
+              <p class="finanzas-meta__nota">Te faltan ₡280.000 para llegar a tu meta.</p>
+            </div>
+
+            <div class="finanzas-actions">
+              <a href="inversiones-ahorros.html#inversiones" class="finanzas-button">Ver inversiones</a>
+              <a href="inversiones-ahorros.html#ahorros" class="finanzas-button finanzas-button--secundario">Mis ahorros</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER (plantilla común, no modificar) ===== -->
+  <footer class="site-footer">
+    <div class="contenedor site-footer__grid">
+      <div>
+        <a class="logo" href="../index.html" aria-label="BCA, ir al inicio">
+          <span class="logo__marca" aria-hidden="true">B</span>
+          <span class="logo__texto">BCA</span>
+        </a>
+        <p class="site-footer__desc">Cuentas, tarjetas, ahorro y crédito con atención cercana y sin letra pequeña.</p>
+        <ul class="site-footer__redes">
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <nav aria-label="Productos">
+        <h2 class="site-footer__titulo">Productos</h2>
+        <ul class="site-footer__lista">
+          <li><a href="cuentas-tarjetas.html">Cuentas y tarjetas</a></li>
+          <li><a href="inversiones-ahorros.html">Inversiones y ahorros</a></li>
+          <li><a href="prestamos.html">Préstamos</a></li>
+          <li><a href="beneficios-puntos.html">Programa de puntos</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="El banco">
+        <h2 class="site-footer__titulo">El banco</h2>
+        <ul class="site-footer__lista">
+          <li><a href="nosotros.html">¿Quiénes somos?</a></li>
+          <li><a href="sucursales.html">Sucursales y cajeros</a></li>
+          <li><a href="faq.html">Preguntas frecuentes</a></li>
+          <li><a href="contacto.html">Contacto y soporte</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="site-footer__titulo">Atención al cliente</h2>
+        <address class="site-footer__contacto">
+          <span>Tel. 2000-0000</span>
+          <span>servicio@bca.example</span>
+          <span>Lunes a viernes, 8:00 a 17:00</span>
+        </address>
+      </div>
+    </div>
+
+    <div class="site-footer__base">
+      <div class="contenedor">
+        <p>&copy; 2026 BCA. Proyecto académico: no es un banco real.</p>
+        <ul class="site-footer__legal">
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== FIN FOOTER ===== -->
+</body>
+</html>

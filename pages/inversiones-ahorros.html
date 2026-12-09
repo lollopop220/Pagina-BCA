@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inversiones y ahorros | BCA</title>
+  <meta name="description" content="Revisa tus inversiones, tu ahorro y el progreso de tus metas en BCA.">
+
+  <!-- Orden obligatorio: variables > global > header > footer > CSS propio -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components/header.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/inversiones-ahorros.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===== NAVBAR (plantilla común, no modificar) ===== -->
+  <header class="site-header">
+    <div class="contenedor site-header__fila">
+      <a class="logo" href="../index.html" aria-label="BCA, ir al inicio">
+        <span class="logo__marca" aria-hidden="true">B</span>
+        <span class="logo__texto">BCA</span>
+      </a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-check" aria-label="Abrir o cerrar el menú">
+      <label for="menu-toggle" class="menu-boton"><span></span></label>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav__lista">
+          <li><a class="nav__enlace" href="cuentas-tarjetas.html">Cuentas y tarjetas</a></li>
+          <li><a class="nav__enlace" href="inversiones-ahorros.html" aria-current="page">Inversiones</a></li>
+          <li><a class="nav__enlace" href="prestamos.html">Préstamos</a></li>
+          <li><a class="nav__enlace" href="beneficios-puntos.html">Beneficios</a></li>
+          <li><a class="nav__enlace" href="sucursales.html">Sucursales</a></li>
+          <li><a class="nav__enlace" href="nosotros.html">Nosotros</a></li>
+          <li><a class="nav__enlace" href="contacto.html">Contacto</a></li>
+        </ul>
+        <a class="btn btn-acento nav__cta" href="login.html">Banca en línea</a>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== FIN NAVBAR ===== -->
+
+  <main id="contenido">
+
+    <!-- ===== ENCABEZADO + RESUMEN ===== -->
+    <section class="inversion-hero">
+      <div class="contenedor">
+        <p class="inversion-eyebrow">Inversiones y ahorros</p>
+        <h1>Haz crecer tu dinero</h1>
+        <p class="inversion-hero__texto">Revisa tu crecimiento, tus inversiones y el avance de tus objetivos de ahorro.</p>
+
+        <ul class="inversion-resumen">
+          <li class="inversion-resumen__item">
+            <span class="inversion-resumen__label">Ahorro acumulado</span>
+            <span class="inversion-resumen__valor">₡320.000</span>
+          </li>
+          <li class="inversion-resumen__item">
+            <span class="inversion-resumen__label">Inversiones</span>
+            <span class="inversion-resumen__valor">₡500.000</span>
+          </li>
+          <li class="inversion-resumen__item">
+            <span class="inversion-resumen__label">Total acumulado</span>
+            <span class="inversion-resumen__valor">₡820.000</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== MIS INVERSIONES / MIS AHORROS ===== -->
+    <section class="inversion-principal">
+      <div class="contenedor">
+        <div class="inversion-grid">
+
+          <!-- MIS INVERSIONES -->
+          <article class="inversion-card" id="inversiones">
+            <div class="inversion-card-header">
+              <span class="inversion-icon" aria-hidden="true">📈</span>
+              <div>
+                <h2>Mis inversiones</h2>
+                <p>Tu portafolio actual.</p>
+              </div>
+            </div>
+
+            <ul class="inversion-lista">
+              <li class="inversion-item">
+                <div>
+                  <span class="inversion-item__nombre">Certificado a plazo</span>
+                  <span class="inversion-item__detalle">5,5 % anual · vence el 15 jun 2027</span>
+                </div>
+                <span class="inversion-item__valor">₡300.000</span>
+              </li>
+              <li class="inversion-item">
+                <div>
+                  <span class="inversion-item__nombre">Fondo de inversión</span>
+                  <span class="inversion-item__detalle">4,2 % rendimiento anual · liquidez diaria</span>
+                </div>
+                <span class="inversion-item__valor">₡200.000</span>
+              </li>
+              <li class="inversion-item inversion-item--total">
+                <span class="inversion-item__nombre">Total invertido</span>
+                <span class="inversion-item__valor">₡500.000</span>
+              </li>
+            </ul>
+
+            <div class="inversion-actions">
+              <a href="#opciones" class="inversion-button">Invertir más</a>
+              <a href="#" class="inversion-button inversion-button--secundario">Ver movimientos</a>
+            </div>
+          </article>
+
+          <!-- MIS AHORROS -->
+          <article class="inversion-card" id="ahorros">
+            <div class="inversion-card-header">
+              <span class="inversion-icon" aria-hidden="true">🐷</span>
+              <div>
+                <h2>Mis ahorros</h2>
+                <p>Tu meta de ahorro en marcha.</p>
+              </div>
+            </div>
+
+            <ul class="inversion-lista">
+              <li class="inversion-item">
+                <span class="inversion-item__nombre">Ahorro acumulado</span>
+                <span class="inversion-item__valor">₡320.000</span>
+              </li>
+              <li class="inversion-item">
+                <span class="inversion-item__nombre">Meta de ahorro</span>
+                <span class="inversion-item__valor">₡600.000</span>
+              </li>
+            </ul>
+
+            <div class="inversion-meta">
+              <div class="inversion-meta__fila">
+                <span class="inversion-item__nombre">Progreso de la meta</span>
+                <span class="inversion-estado">53 %</span>
+              </div>
+              <div class="inversion-progress" role="progressbar" aria-label="Progreso de la meta de ahorro" aria-valuenow="53" aria-valuemin="0" aria-valuemax="100">
+                <div class="inversion-progress-bar" style="width: 53%;"></div>
+              </div>
+              <p class="inversion-meta__nota">Te faltan ₡280.000 para llegar a tu meta.</p>
+            </div>
+
+            <div class="inversion-actions">
+              <a href="#" class="inversion-button">Abonar a mi meta</a>
+              <a href="#" class="inversion-button inversion-button--secundario">Cambiar meta</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OPCIONES PARA INVERTIR ===== -->
+    <section class="seccion seccion--blanca" id="opciones">
+      <div class="contenedor">
+        <div class="seccion__intro">
+          <h2>Opciones para invertir</h2>
+          <p>Elige el producto que mejor se ajusta a tu plazo y a tu monto.</p>
+        </div>
+
+        <div class="inversion-opciones">
+
+          <article class="inversion-opcion">
+            <h3>Certificado a plazo</h3>
+            <p class="inversion-opcion__tasa">Desde 5,5 % <span>anual</span></p>
+            <ul class="inversion-opcion__datos">
+              <li>Plazos de 6, 12 y 24 meses</li>
+              <li>Monto mínimo ₡100.000</li>
+              <li>Tasa fija garantizada</li>
+            </ul>
+            <a href="#" class="btn btn-borde">Quiero invertir</a>
+          </article>
+
+          <article class="inversion-opcion inversion-opcion--destacada">
+            <span class="inversion-opcion__etiqueta">Más popular</span>
+            <h3>Fondo de inversión</h3>
+            <p class="inversion-opcion__tasa">Desde 4,2 % <span>anual</span></p>
+            <ul class="inversion-opcion__datos">
+              <li>Disponible cuando lo necesites</li>
+              <li>Monto mínimo ₡50.000</li>
+              <li>Rendimiento variable</li>
+            </ul>
+            <a href="#" class="btn btn-primario">Quiero invertir</a>
+          </article>
+
+          <article class="inversion-opcion">
+            <h3>Ahorro programado</h3>
+            <p class="inversion-opcion__tasa">Desde 3,5 % <span>anual</span></p>
+            <ul class="inversion-opcion__datos">
+              <li>Aporte mensual automático</li>
+              <li>Desde ₡10.000 al mes</li>
+              <li>Ideal para tus metas</li>
+            </ul>
+            <a href="#" class="btn btn-borde">Quiero ahorrar</a>
+          </article>
+
+        </div>
+        <p class="inversion-aviso">Tasas y montos de ejemplo. Proyecto académico: no es un banco real.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER (plantilla común, no modificar) ===== -->
+  <footer class="site-footer">
+    <div class="contenedor site-footer__grid">
+      <div>
+        <a class="logo" href="../index.html" aria-label="BCA, ir al inicio">
+          <span class="logo__marca" aria-hidden="true">B</span>
+          <span class="logo__texto">BCA</span>
+        </a>
+        <p class="site-footer__desc">Cuentas, tarjetas, ahorro y crédito con atención cercana y sin letra pequeña.</p>
+        <ul class="site-footer__redes">
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <nav aria-label="Productos">
+        <h2 class="site-footer__titulo">Productos</h2>
+        <ul class="site-footer__lista">
+          <li><a href="cuentas-tarjetas.html">Cuentas y tarjetas</a></li>
+          <li><a href="inversiones-ahorros.html">Inversiones y ahorros</a></li>
+          <li><a href="prestamos.html">Préstamos</a></li>
+          <li><a href="beneficios-puntos.html">Programa de puntos</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="El banco">
+        <h2 class="site-footer__titulo">El banco</h2>
+        <ul class="site-footer__lista">
+          <li><a href="nosotros.html">¿Quiénes somos?</a></li>
+          <li><a href="sucursales.html">Sucursales y cajeros</a></li>
+          <li><a href="faq.html">Preguntas frecuentes</a></li>
+          <li><a href="contacto.html">Contacto y soporte</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="site-footer__titulo">Atención al cliente</h2>
+        <address class="site-footer__contacto">
+          <span>Tel. 2000-0000</span>
+          <span>servicio@bca.example</span>
+          <span>Lunes a viernes, 8:00 a 17:00</span>
+        </address>
+      </div>
+    </div>
+
+    <div class="site-footer__base">
+      <div class="contenedor">
+        <p>&copy; 2026 BCA. Proyecto académico: no es un banco real.</p>
+        <ul class="site-footer__legal">
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== FIN FOOTER ===== -->
+</body>
+</html>
