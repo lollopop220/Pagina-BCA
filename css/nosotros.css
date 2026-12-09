@@ -85,3 +85,6 @@
 @media (max-width: 520px) {
   .nos-cifras__lista, .nos-equipo { grid-template-columns: 1fr; }
 }
+
+/* Fotos reales del equipo */
+img.nos-persona__foto { object-fit: cover; object-position: top; width: 96px; height: 96px; border-radius: 50%; display: block; margin: 0 auto var(--esp-3); }

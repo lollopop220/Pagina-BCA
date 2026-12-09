@@ -1,0 +1,24 @@
+/* ==========================================================
+   whatsapp.css  |  Botón flotante de WhatsApp (todas las páginas)
+   Prefijo de clases: .wa-flotante
+   ========================================================== */
+.wa-flotante {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: #25D366;
+  color: #fff;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--sombra-media);
+}
+.wa-flotante:hover, .wa-flotante:focus-visible { background: #1EBE5A; }
+.wa-flotante svg { width: 24px; height: 24px; fill: currentColor; flex-shrink: 0; }
+@media (max-width: 480px) { .wa-flotante span { display: none; } .wa-flotante { padding: 0.9rem; } }
