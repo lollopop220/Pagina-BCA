@@ -1,0 +1,226 @@
+
+/* =====================================================
+   31. CUENTAS, TARJETAS, INVERSIONES Y AHORROS
+===================================================== */
+
+.finanzas-section {
+    padding: 3rem 0;
+    background-color: var(--color-base);
+}
+
+/* Encabezado */
+
+.finanzas-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.finanzas-header h2 {
+    margin: 0 0 0.5rem;
+    color: var(--color-green-dark);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.finanzas-header p {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+/* Distribución de tarjetas */
+
+.finanzas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+/* Tarjetas */
+
+.finanzas-card {
+    padding: 1.5rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.finanzas-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
+}
+
+/* Encabezado de cada tarjeta */
+
+.finanzas-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Iconos */
+
+.finanzas-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 48px;
+
+    width: 48px;
+    height: 48px;
+
+    color: var(--color-green-dark);
+    background-color: #eaf4ed;
+
+    border-radius: 12px;
+    font-size: 1.45rem;
+}
+
+/* Títulos */
+
+.finanzas-card h3 {
+    margin: 0;
+    color: var(--color-green-dark);
+    font-size: 1.2rem;
+}
+
+.finanzas-card-header p {
+    margin: 0.15rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+/* Lista de información */
+
+.finanzas-list {
+    display: grid;
+    gap: 0.85rem;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.finanzas-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.finanzas-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+/* Etiquetas */
+
+.finanzas-label {
+    color: var(--color-muted);
+    font-size: 0.92rem;
+}
+
+.finanzas-value {
+    color: var(--color-text);
+    font-weight: 700;
+    text-align: right;
+}
+
+/* Estados */
+
+.finanzas-status {
+    display: inline-block;
+
+    padding: 0.25rem 0.65rem;
+
+    color: var(--color-green-dark);
+    background-color: #eaf4ed;
+
+    border-radius: 999px;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Botones */
+
+.finanzas-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.finanzas-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 0.6rem 1rem;
+
+    color: #ffffff;
+    background-color: var(--color-green);
+
+    border: 0;
+    border-radius: 8px;
+
+    font: inherit;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.finanzas-button:hover,
+.finanzas-button:focus {
+    color: #ffffff;
+    background-color: var(--color-green-dark);
+
+    transform: translateY(-2px);
+}
+
+/* Botón secundario */
+
+.finanzas-button--secundario {
+    color: var(--color-green-dark);
+    background-color: #eaf4ed;
+}
+
+.finanzas-button--secundario:hover,
+.finanzas-button--secundario:focus {
+    color: #ffffff;
+    background-color: var(--color-green-dark);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .finanzas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .finanzas-card {
+        padding: 1.2rem;
+    }
+
+    .finanzas-list li {
+        align-items: flex-start;
+    }
+
+}
