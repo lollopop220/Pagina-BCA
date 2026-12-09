@@ -4,19 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sucursales y Cajeros | BCA</title>
-  <meta name="description" content="Encuentra la sucursal o cajero automático de BCA más cercano a ti.">
+  <meta name="description" content="Encuentra las sucursales y cajeros automáticos de BCA, con horarios y servicios.">
 
-  <!-- Orden obligatorio de CSS según las reglas del equipo -->
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <!-- Leaflet (mapa interactivo) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <!-- Orden obligatorio: variables > global > header > footer > CSS propio -->
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/components/header.css">
   <link rel="stylesheet" href="../css/components/footer.css">
+  <link rel="stylesheet" href="../css/components/whatsapp.css">
   <link rel="stylesheet" href="../css/sucursales.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <!-- ===== NAVBAR ===== -->
+  <!-- ===== NAVBAR (plantilla común, no modificar) ===== -->
   <header class="site-header">
     <div class="contenedor site-header__fila">
       <a class="logo" href="../index.html" aria-label="BCA, ir al inicio">
@@ -33,7 +41,7 @@
           <li><a class="nav__enlace" href="inversiones-ahorros.html">Inversiones</a></li>
           <li><a class="nav__enlace" href="prestamos.html">Préstamos</a></li>
           <li><a class="nav__enlace" href="beneficios-puntos.html">Beneficios</a></li>
-          <li><a class="nav__enlace nav__enlace--activo" href="sucursales.html">Sucursales</a></li>
+          <li><a class="nav__enlace" href="sucursales.html" aria-current="page">Sucursales</a></li>
           <li><a class="nav__enlace" href="nosotros.html">Nosotros</a></li>
           <li><a class="nav__enlace" href="contacto.html">Contacto</a></li>
         </ul>
@@ -44,74 +52,46 @@
   <!-- ===== FIN NAVBAR ===== -->
 
   <main id="contenido">
-    <section class="seccion sucursales-hero">
+    <section class="seccion">
       <div class="contenedor">
         <div class="seccion__intro">
-          <h1>Sucursales y cajeros automáticos</h1>
-          <p>Localiza nuestras oficinas y cajeros en todo el país con atención cercana.</p>
+          <h1>Sucursales y cajeros</h1>
+          <p>Encuentra el punto más cercano a ti. Haz clic en un marcador para ver horario y servicios.</p>
         </div>
 
-        <!-- Filtros visuales (solo diseño) -->
-        <div class="sucursales-filtros">
-          <div class="sucursales-filtro-grupo">
+        <!-- Filtros -->
+        <form id="filtros" class="suc-filtros" aria-label="Filtrar sucursales">
+          <div>
             <label for="filtro-provincia">Provincia</label>
-            <select id="filtro-provincia" name="provincia">
+            <select id="filtro-provincia">
               <option value="todas">Todas las provincias</option>
-              <option value="san-jose">San José</option>
-              <option value="alajuela">Alajuela</option>
-              <option value="cartago">Cartago</option>
-              <option value="heredia">Heredia</option>
+              <option value="San José">San José</option>
+              <option value="Alajuela">Alajuela</option>
+              <option value="Heredia">Heredia</option>
             </select>
           </div>
-          <div class="sucursales-filtro-grupo">
+          <div>
             <label for="filtro-tipo">Tipo de ubicación</label>
-            <select id="filtro-tipo" name="tipo">
+            <select id="filtro-tipo">
               <option value="todos">Sucursales y Cajeros</option>
               <option value="sucursal">Solo sucursales</option>
-              <option value="cajero">Solo cajeros 24/7</option>
+              <option value="cajero">Solo cajeros</option>
             </select>
           </div>
-          <button class="btn btn-acento">Filtrar</button>
-        </div>
+          <button type="submit" class="btn btn-acento">Filtrar</button>
+        </form>
 
-        <!-- Imagen de mapa de referencia -->
-        <div class="sucursales-mapa-container" aria-hidden="true">
-          <div class="sucursales-mapa-placeholder">
-            <span>[Mapa interactivo de sucursales y cajeros BCA]</span>
-          </div>
-        </div>
+        <!-- Mapa interactivo -->
+        <div id="mapa-sucursales" class="suc-mapa" role="region" aria-label="Mapa de sucursales y cajeros BCA" style="margin-top:1.5rem;"></div>
 
-        <!-- Lista de ubicaciones en tarjetas -->
-        <div class="sucursales-grid">
-          <article class="sucursal-tarjeta">
-            <div class="sucursal-badge">Sucursal Principal</div>
-            <h3>San José Centro</h3>
-            <p><strong>Dirección:</strong> Av. Central, calles 1 y 3, San José.</p>
-            <p><strong>Horario:</strong> Lunes a viernes de 8:00 a 16:30, Sábados de 8:00 a 12:00.</p>
-            <p><strong>Servicios:</strong> Plataforma de servicios, cajas, cajero 24/7, cambio de moneda.</p>
-          </article>
-
-          <article class="sucursal-tarjeta">
-            <div class="sucursal-badge sucursal-badge--cajero">Cajero 24/7</div>
-            <h3>Cajero Alajuela Mall</h3>
-            <p><strong>Dirección:</strong> Centro Comercial Plaza Real, Alajuela.</p>
-            <p><strong>Horario:</strong> Abierto 24 horas todos los días.</p>
-            <p><strong>Servicios:</strong> Retiros, depósitos, consulta de saldo.</p>
-          </article>
-
-          <article class="sucursal-tarjeta">
-            <div class="sucursal-badge">Sucursal</div>
-            <h3>Heredia Centro</h3>
-            <p><strong>Dirección:</strong> Costado norte del Parque Central de Heredia.</p>
-            <p><strong>Horario:</strong> Lunes a viernes de 8:30 a 16:00.</p>
-            <p><strong>Servicios:</strong> Préstamos, cuentas, atención al cliente.</p>
-          </article>
-        </div>
+        <!-- Tarjetas (se llenan desde js/sucursales-mapa.js) -->
+        <ul id="lista-sucursales" class="suc-lista" aria-live="polite"></ul>
+        <p id="sin-resultados" class="suc-vacio" hidden>No hay ubicaciones con esos filtros.</p>
       </div>
     </section>
   </main>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- ===== FOOTER (plantilla común, no modificar) ===== -->
   <footer class="site-footer">
     <div class="contenedor site-footer__grid">
       <div>
@@ -168,5 +148,17 @@
     </div>
   </footer>
   <!-- ===== FIN FOOTER ===== -->
+
+  <!-- ===== WHATSAPP FLOTANTE ===== -->
+  <a class="wa-flotante" href="https://wa.me/50622804417?text=%C2%A1Hola%20BCA!%20Vi%20su%20p%C3%A1gina%20web%20y%20tengo%20una%20consulta." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.1.7a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+    <span>¿Dudas? Escríbenos</span>
+  </a>
+
+  <!-- Bootstrap JS, Leaflet y nuestro script del mapa -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../js/sucursales-mapa.js"></script>
 </body>
 </html>

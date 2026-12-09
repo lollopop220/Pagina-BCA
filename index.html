@@ -6,11 +6,15 @@
   <title>BCA | Tu banco, sin filas ni letra pequeña</title>
   <meta name="description" content="BCA: cuentas, tarjetas, ahorro y préstamos con banca en línea y atención cercana.">
 
+  <!-- Bootstrap 5 (va primero para que nuestro CSS lo pueda sobrescribir) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
   <!-- Orden obligatorio: variables > global > header > footer > CSS propio -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/whatsapp.css">
   <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
@@ -68,6 +72,53 @@
             <span class="home-tarjeta__numero">4821 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 0937</span>
             <span class="home-tarjeta__fila"><span>NOMBRE APELLIDO</span><span>Débito</span></span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CARRUSEL (Bootstrap) ===== -->
+    <section class="seccion" aria-label="Destacados">
+      <div class="contenedor">
+        <div id="carruselBCA" class="carousel slide carousel-fade rounded overflow-hidden shadow" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carruselBCA" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositiva 1"></button>
+            <button type="button" data-bs-target="#carruselBCA" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+            <button type="button" data-bs-target="#carruselBCA" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="img/sucursales/ubicacion-principal.jpeg" class="d-block w-100" alt="Fachada de la sucursal principal de BCA" style="height:420px; object-fit:cover;">
+              <div class="carousel-caption d-none d-md-block">
+                <h2 class="h3 fw-bold">Visítanos en nuestra sucursal principal</h2>
+                <p>Atendemos de lunes a viernes, de 8:00 a 17:00.</p>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <img src="img/sucursales/cajero-24-7.jpeg" class="d-block w-100" alt="Sucursal BCA con cajeros automáticos disponibles" style="height:420px; object-fit:cover;">
+              <div class="carousel-caption d-none d-md-block">
+                <h2 class="h3 fw-bold">Ahorro programado</h2>
+                <p>Define una cuota mensual y deja que tu ahorro crezca con 5% anual.</p>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <img src="img/sucursales/sucursal-1.jpeg" class="d-block w-100" alt="Sucursal BCA en Costa Rica" style="height:420px; object-fit:cover;">
+              <div class="carousel-caption d-none d-md-block">
+                <h2 class="h3 fw-bold">Puntos en cada compra</h2>
+                <p>Con tu tarjeta BCA Oro suma 2 puntos por cada dólar.</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carruselBCA" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carruselBCA" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
         </div>
       </div>
     </section>
@@ -250,5 +301,14 @@
     </div>
   </footer>
   <!-- ===== FIN FOOTER ===== -->
+
+  <!-- ===== WHATSAPP FLOTANTE ===== -->
+  <a class="wa-flotante" href="https://wa.me/50622804417?text=%C2%A1Hola%20BCA!%20Vi%20su%20p%C3%A1gina%20web%20y%20tengo%20una%20consulta." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.1.7a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+    <span>¿Dudas? Escríbenos</span>
+  </a>
+
+  <!-- Bootstrap JS (necesario para el carrusel) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
